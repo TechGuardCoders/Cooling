@@ -44,3 +44,13 @@ python -m pytest tests/ -q   # 13 tests
 ```
 
 Tests caught two real bugs during the build: the first failure multiplied cooldown from base (2s instead of 1s), and shed lists came out priority-ordered instead of input-ordered.
+
+## Docker
+
+Multi-stage, multi-arch (amd64 + arm64), non-root runtime image.
+
+```bash
+docker build --target test .          # run the test suite in-container
+docker build -t cooling .              # runtime image (smoke import)
+docker run --rm cooling
+```
